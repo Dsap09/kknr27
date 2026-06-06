@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>KKN Wadeng 2026 - Untag Surabaya</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Alpine.js -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "secondary-fixed-dim": "#f8bd2a",
+                    "on-error-container": "#93000a",
+                    "inverse-surface": "#2f3131",
+                    "surface-dim": "#dadada",
+                    "secondary": "#DAA520", /* Golden Yellow from logo accent */
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#005312",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#88d982",
+                    "error": "#ba1a1a",
+                    "tertiary-container": "#3a7b39",
+                    "surface-container-highest": "#e2e2e2",
+                    "outline": "#707a6c",
+                    "on-tertiary-fixed-variant": "#0c5216",
+                    "surface": "#f9f9f9",
+                    "on-primary-fixed": "#002204",
+                    "surface-container-low": "#f3f3f3",
+                    "error-container": "#ffdad6",
+                    "on-primary-container": "#cbffc2",
+                    "background": "#f9f9f9",
+                    "outline-variant": "#bfcaba",
+                    "surface-variant": "#e2e2e2",
+                    "on-surface-variant": "#40493d",
+                    "surface-container-high": "#e8e8e8",
+                    "secondary-container": "#EAB308", /* Vibrant Golden Yellow for highlights */
+                    "on-error": "#ffffff",
+                    "primary": "#1B4D2E", /* Dark Green from logo */
+                    "surface-bright": "#f9f9f9",
+                    "primary-container": "#1B4D2E",
+                    "tertiary-fixed": "#acf4a4",
+                    "surface-tint": "#1B4D2E",
+                    "inverse-on-surface": "#f1f1f1",
+                    "surface-container": "#eeeeee",
+                    "on-tertiary-fixed": "#002203",
+                    "on-surface": "#1a1c1c",
+                    "on-secondary-fixed": "#261a00",
+                    "on-secondary": "#ffffff",
+                    "tertiary": "#1f6223",
+                    "on-secondary-fixed-variant": "#5c4300",
+                    "primary-fixed": "#a3f69c",
+                    "on-background": "#1a1c1c",
+                    "on-secondary-container": "#261a00",
+                    "on-tertiary": "#ffffff",
+                    "on-tertiary-container": "#c8ffbf",
+                    "primary-fixed-dim": "#88d982",
+                    "secondary-fixed": "#ffdfa0",
+                    "tertiary-fixed-dim": "#91d78a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "2xl": "1rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "md": "24px",
+                    "xl": "80px",
+                    "container-max": "1200px",
+                    "base": "8px",
+                    "sm": "12px",
+                    "xs": "4px",
+                    "lg": "48px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "display-lg-mobile": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "display-lg": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "headline-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "display-lg-mobile": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-item {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bento-item:hover {
+            transform: translateY(-4px);
+        }
+        #team img {
+            object-fit: cover;
+            mix-blend-mode: multiply;
+            filter: grayscale(100%);
+        }
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden" x-data="{ showModal: false, modalType: '', activeItem: {} }" @open-member-modal.window="showModal = true; modalType = 'anggota'; activeItem = $event.detail" :class="showModal ? 'overflow-hidden' : ''">
+<!-- Top Navigation Bar -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md shadow-sm transition-all duration-300 ease-in-out">
+<nav class="flex justify-between items-center h-20 px-md max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<img alt="Logo KKN Wadeng" class="h-16 w-auto object-contain p-2 bg-white rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtjlj4fIDLFpE-zytN_V8Cgj4jYYuGpQVzeRop-M9Ove-jwAw8A0w-l72GGIS8RYstBavxEtyVv2zEaxswzk49mU9M7OxpTxljNsauxR2fHzJAiPBG_BLZSpx56ESFE3lOJ0UBkfMs7SbRCoeiDjyGCEyX9InKZE3nm__Qo2HPxYuUkuCglDM5dp_mZOE3vn0202FnzcFp1YfaDVXXvIhTN7OEbJos_crrMC0nEygPdRnC_v2mi9R5sWcs_FB0VcR4-mD_xZd2dIg"/>
+</div>
+<div class="hidden md:flex items-center gap-gutter font-label-lg text-label-lg">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#about">Tentang Kami</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#proker">Program Kerja</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#team">Tim</a>
+<a class="bg-primary text-on-primary px-6 py-2 rounded-lg hover:opacity-90 transition-all font-bold" href="#contact">Kontak</a>
+</div>
+<!-- Mobile Menu Toggle (Simplified) -->
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</nav>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-screen flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-primary/30 mix-blend-multiply z-10"></div>
+<div class="absolute inset-0 bg-black/20 z-10"></div>
+<img alt="Hero Background" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDPHYPFlulPJnlI7pALGYKg_JIPOR-Meq5s3QJFbTXSL33b7SSHuxpW-iZkcRMsnBqqJkG8LS404x3B2JZtCJZ2_sTkoHBgmVj1-SHTFYE6Pm7vjSUiM0kBHAoUovPyilRK7-wfAHm9qx9KmDdqOpn8pggFZr4J_92NhMo-z0P8RjQRl-2U4o8wdfnycgAZYUjIF7D3hku9rnZ-G_NiUcUn5m5RblLEL-TbDlQhe3Bx2DUB9PjzMsqjC7PSibH7BaHTUVZ8AvH0VF8"/>
+</div>
+<div class="relative z-20 text-center px-md max-w-4xl mx-auto">
+<div class="inline-flex items-center gap-2 bg-secondary-container text-on-secondary-container px-4 py-2 rounded-full mb-6 shadow-sm border border-white/20">
+<span class="material-symbols-outlined text-[18px]">location_on</span>
+<span class="font-label-lg text-label-lg">Desa Wadeng, Kecamatan Sidayu, Kabupaten Gresik</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-white mb-6 leading-tight drop-shadow-md md:block hidden">
+                KKN Reguler Universitas 17 Agustus 1945 Surabaya
+            </h1>
+<h1 class="font-display-lg-mobile text-display-lg-mobile text-white mb-6 leading-tight drop-shadow-md md:hidden">
+                KKN Reguler Untag Surabaya
+            </h1>
+<p class="font-body-lg text-body-lg text-white bg-primary/30 backdrop-blur-md p-4 rounded-xl mb-10 border border-white/20">
+                Pengabdian Masyarakat: Optimalisasi Sektor Pertanian &amp; Pengelolaan Sampah Berkelanjutan.
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<a class="bg-primary text-on-primary px-8 py-4 rounded-xl font-bold hover:scale-105 transition-transform shadow-lg flex items-center justify-center gap-2" href="#proker">
+                    Lihat Program Kerja
+                    <span class="material-symbols-outlined">arrow_forward</span>
+</a>
+<a class="bg-white/10 backdrop-blur-md text-white border-2 border-white/30 px-8 py-4 rounded-xl font-bold hover:bg-white/20 transition-all flex items-center justify-center gap-2" href="#contact">
+                    Kontak Kami
+                </a>
+</div>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-white text-[32px]">expand_more</span>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-xl px-md max-w-container-max mx-auto" id="about">
+<div class="grid md:grid-cols-2 gap-gutter items-center">
+<div class="relative">
+<div class="absolute -top-10 -left-10 w-40 h-40 bg-secondary-container/20 rounded-full blur-3xl"></div>
+<h2 class="font-headline-lg text-headline-lg text-primary mb-6 relative z-10">Tentang Pengabdian Kami</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed mb-8">
+                    Kami adalah mahasiswa KKN Reguler Universitas 17 Agustus 1945 Surabaya yang berdedikasi untuk melakukan transformasi di Desa Wadeng. Melalui pendekatan akademis yang praktis, kami berfokus pada pemberdayaan masyarakat lokal.
+                </p>
+<div class="space-y-6">
+<div class="flex gap-4 items-start">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-primary">agriculture</span>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] text-on-surface font-bold mb-1">Modernisasi Pertanian</h4>
+<p class="text-on-surface-variant">Optimalisasi hasil tani melalui implementasi teknologi pertanian modern yang ramah lingkungan.</p>
+</div>
+</div>
+<div class="flex gap-4 items-start">
+<div class="w-12 h-12 rounded-lg bg-secondary-container/10 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-secondary-container">recycling</span>
+</div>
+<div>
+<h4 class="font-headline-md text-[18px] text-on-surface font-bold mb-1">Sistem Sampah Hijau</h4>
+<p class="text-on-surface-variant">Membangun ekosistem pengelolaan sampah berkelanjutan yang diintegrasikan dengan produksi pupuk organik.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative group">
+<div class="aspect-square rounded-2xl overflow-hidden border border-outline-variant shadow-xl">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" data-alt="A candid lifestyle photograph of students from Untag Surabaya interacting with local farmers in a rice field." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCtYdqQk4sCUjOEuJi5m67l2ZvE9X0oTh2SIAn5hsPhiyP3P2clOZQxfTt5Fm8ZIrBtE06FfQHdwAH-Kbu-mZCSApmb-M0SaY8GcmEXpQcv9xW9KcmhPE0uU_uIovETn3fLnIt03Onlx3WVQrqQH3rfkKLWnyq6MSw-lUA0tR9iZg3tY-qV-RDMZnapfUrwdHOux9WVv4Q7d4FN5VyelbBdqQPnnaFlpK_Un5TD9FRoe8nITwMaiUc-r5m2cLJ5AOd1PNtxsNHRghU"/>
+</div>
+<div class="absolute -bottom-6 -right-6 w-32 h-32 bg-secondary-container rounded-2xl flex flex-col items-center justify-center shadow-lg border-4 border-white">
+<span class="text-display-lg text-[32px] text-on-secondary-container">12+</span>
+<span class="font-label-md text-label-md text-on-secondary-container">Program</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Program Kerja Section -->
+<section class="py-xl bg-surface-container-low" id="proker">
+<div class="px-md max-w-container-max mx-auto">
+<div class="text-center mb-16">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-4">Program Kerja Unggulan</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Strategi komprehensif kami untuk kemajuan Desa Wadeng dalam aspek lingkungan, ekonomi, dan sosial.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-gutter">
+<!-- Card 1 -->
+<div class="bg-white rounded-2xl overflow-hidden border border-outline-variant shadow-sm hover:shadow-xl transition-all group cursor-pointer" @click="showModal = true; modalType = 'proker'; activeItem = { title: 'Penyuluhan Kompos Organik', status: 'Mendatang', description: 'Workshop pengolahan limbah pertanian menjadi pupuk kompos berkualitas tinggi untuk warga Desa Wadeng.\n\nMelalui program kerja ini, mahasiswa KKN membimbing warga dalam memanfaatkan limbah kebun dan sampah rumah tangga secara produktif. Prosesnya menggunakan teknik fermentasi modern yang ramah lingkungan guna menghasilkan pupuk organik bernilai ekonomis tinggi untuk pertanian desa Wadeng.' }">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Waste management system" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwm5aJFQU45NDHXZD1yGXpYQ3kgofiYBpCllG-srofECStkQyuDqaODHKwdR9ChQimgvhkEGtK1GdjluueMEJkbAe8_7pJZ7QKDqEXGbInjTJMwwzoZzyxnt9bCOvmvg_p_-0NokC-5oBia9npMAit8RP6kMlGuA8jiiwr5nmz14fD5T9774ELElwiyTK8jcAn-QvwAdl5dFJLW6wk5BYg68HYTArGyZ7z6zrHJncTKgVAMj6_0ArYcOZ5vFWlLqgUUdLmDBmoFJI"/>
+</div>
+<div class="p-md">
+<span class="inline-block bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-md text-label-md mb-4 uppercase tracking-wider">Mendatang</span>
+<h3 class="font-headline-md text-headline-md mb-2">Penyuluhan Kompos Organik</h3>
+<p class="text-on-surface-variant mb-6">Workshop pengolahan limbah pertanian menjadi pupuk kompos berkualitas tinggi untuk warga Desa Wadeng.</p>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[30%]"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[12px] font-bold text-primary">Progress Perencanaan</span>
+<span class="text-[12px] font-bold text-on-surface-variant">30%</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-white rounded-2xl overflow-hidden border border-outline-variant shadow-sm hover:shadow-xl transition-all group cursor-pointer" @click="showModal = true; modalType = 'proker'; activeItem = { title: 'Digitalisasi Pertanian', status: 'Mendatang', description: 'Implementasi sistem monitoring lahan berbasis aplikasi sederhana untuk meningkatkan efisiensi pengairan.\n\nDengan memanfaatkan sensor kelembapan tanah sederhana yang terhubung langsung ke gawai para petani lokal, program ini bertujuan mengurangi penggunaan air berlebihan serta memonitor tingkat nutrisi tanah secara real-time demi mengoptimalkan hasil panen pertanian.' }">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Agricultural technology" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNXNTr7XOvwcrjqexMwN0jR3EFOK8KL7ogiVA5r_xuKIRPvJcZQY3nVYImUP6KabMVCIpaz8nGmZssjR0DODXvFrIe7aDqsy66wx16yx7O0fA64YUx60Pbw5AKcpT5YxQsgrqWE6xaD12bx2Efk5Jre8zctK9GcNMAeiNeNsWvOqZEUArcjDI6qzGgUGv5_hkY3vE2dftrmuLcKSGAOzWEgqC3RN5gKK_D3ALht7HELOE9c5MfPFqiwm5_wCEAQfVMoYegI-hnp4Y"/>
+</div>
+<div class="p-md">
+<span class="inline-block bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-md text-label-md mb-4 uppercase tracking-wider">Mendatang</span>
+<h3 class="font-headline-md text-headline-md mb-2">Digitalisasi Pertanian</h3>
+<p class="text-on-surface-variant mb-6">Implementasi sistem monitoring lahan berbasis aplikasi sederhana untuk meningkatkan efisiensi pengairan.</p>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[15%]"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[12px] font-bold text-primary">Progress Perencanaan</span>
+<span class="text-[12px] font-bold text-on-surface-variant">15%</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-white rounded-2xl overflow-hidden border border-outline-variant shadow-sm hover:shadow-xl transition-all group cursor-pointer" @click="showModal = true; modalType = 'proker'; activeItem = { title: 'Sosialisasi Waste-to-Cash', status: 'Mendatang', description: 'Program edukasi pemilahan sampah yang dapat dikonversi menjadi tabungan atau nilai ekonomi bagi warga.\n\nKami meluncurkan inisiasi Bank Sampah di tingkat Rukun Tetangga (RT). Sampah anorganik yang dipilah dengan baik dapat ditukarkan dengan tabungan bernilai ekonomis, mendorong kebersihan lingkungan sekaligus menambah pendapatan rumah tangga warga Desa Wadeng.' }">
+<div class="h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Community meeting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtMOLffBXgWeAslpM2rBwIIWAWpi5lhvqIXeSFpFPw31akn-O6TF65lA-eOCfxFMK3ql_PDkzHcN6lA8u5_cYf8Kv_WYSAt898NFvp18llILs0TXrZe03iwuzE9DClx2wPe2RTc5y5wYFODxY6H_jkJPowPzg6qhFhsLBf3ZWbih88rOna-objWFNQTopyAgn5YAoZjf8_iAWUd4gbbYm4_SWmsbkR8lHEWpGL3k3AIpQbjXXpUdkG5d8YhFRT6tyWIEcdqf8lXUE"/>
+</div>
+<div class="p-md">
+<span class="inline-block bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-md text-label-md mb-4 uppercase tracking-wider">Mendatang</span>
+<h3 class="font-headline-md text-headline-md mb-2">Sosialisasi Waste-to-Cash</h3>
+<p class="text-on-surface-variant mb-6">Program edukasi pemilahan sampah yang dapat dikonversi menjadi tabungan atau nilai ekonomi bagi warga.</p>
+<div class="h-2 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-secondary-container w-[45%]"></div>
+</div>
+<div class="flex justify-between mt-2">
+<span class="text-[12px] font-bold text-primary">Progress Perencanaan</span>
+<span class="text-[12px] font-bold text-on-surface-variant">45%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Team Section -->
+<section class="py-xl px-md max-w-container-max mx-auto" id="team"><div class="text-center mb-16"><h2 class="font-headline-lg text-headline-lg text-primary mb-4">Struktur Organisasi</h2><p class="text-on-surface-variant">Kolaborasi antarlini untuk mewujudkan visi pembangunan Desa Wadeng.</p></div><div class="space-y-16"><!-- DPL --><div class="max-w-sm mx-auto"><h3 class="text-center font-headline-md text-primary mb-6">Dosen Pembimbing Lapangan</h3><div class="bg-white rounded-2xl p-6 border border-outline-variant shadow-sm text-center bento-item cursor-pointer" @click="showModal = true; modalType = 'anggota'; activeItem = { name: 'DPL Name', role: 'Dosen Pembimbing Lapangan', img: 'https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo', description: 'Mengawasi, membimbing, dan mengevaluasi implementasi program pengabdian masyarakat mahasiswa KKN Reguler di Desa Wadeng agar tetap selaras dengan nilai-nilai akademis dan Tri Dharma Perguruan Tinggi.' }"><img alt="DPL" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-primary/10" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><div class="font-bold text-lg text-on-surface">DPL Name</div><div class="text-primary font-medium">Dosen Pembimbing</div></div></div><!-- Leadership --><div class="max-w-4xl mx-auto"><h3 class="text-center font-headline-md text-primary mb-6">Pimpinan</h3><div class="grid md:grid-cols-2 gap-6"><div class="bg-white rounded-2xl p-6 border border-outline-variant shadow-sm text-center bento-item cursor-pointer" @click="showModal = true; modalType = 'anggota'; activeItem = { name: 'Ketua KKN', role: 'Lead Coordinator / Ketua', img: 'https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo', description: 'Mengoordinasikan seluruh divisi KKN, menjembatani komunikasi utama dengan Kepala Desa serta tokoh masyarakat Wadeng, dan memimpin perencanaan program kerja strategis.' }"><img alt="Ketua" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-primary/10" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><div class="font-bold text-on-surface">Ketua</div><div class="text-primary">Lead Coordinator</div></div><div class="bg-white rounded-2xl p-6 border border-outline-variant shadow-sm text-center bento-item cursor-pointer" @click="showModal = true; modalType = 'anggota'; activeItem = { name: 'Wakil Ketua KKN', role: 'Vice Lead / Wakil', img: 'https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo', description: 'Membantu Ketua KKN dalam memantau efektivitas harian divisi, mengelola administrasi internal, dan menyusun evaluasi berkala pelaksanaan program kerja lapangan.' }"><img alt="Wakil" class="w-24 h-24 rounded-full mx-auto mb-4 border-4 border-primary/10" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><div class="font-bold text-on-surface">Wakil Ketua</div><div class="text-primary">Vice Lead</div></div></div></div><!-- DPH --><div class="max-w-container-max mx-auto"><h3 class="text-center font-headline-md text-primary mb-6">Dewan Pengurus Harian</h3><div class="grid grid-cols-2 md:grid-cols-4 gap-4"><div class="bg-white rounded-xl p-4 border border-outline-variant shadow-sm text-center bento-item cursor-pointer" @click="$dispatch('open-member-modal', { name: 'Sekretaris 1', role: 'Dewan Pengurus Harian / Sekretaris 1', img: 'https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo', description: 'Mencatat seluruh notulensi rapat tim KKN Wadeng 2026, menyusun berkas surat-menyurat resmi, dan merapikan dokumentasi administrasi program.' })"><img class="w-16 h-16 rounded-full mx-auto mb-2" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><div class="font-bold text-sm">Sekretaris 1</div></div><div class="bg-white rounded-xl p-4 border border-outline-variant shadow-sm text-center bento-item cursor-pointer" @click="$dispatch('open-member-modal', { name: 'Sekretaris 2', role: 'Dewan Pengurus Harian / Sekretaris 2', img: 'https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo', description: 'Membantu Sekretaris 1 dalam mengelola surat menyurat masuk dan keluar, pengarsipan proposal kegiatan, serta penyusunan lembar laporan pertanggungjawaban akhir.' })"><img class="w-16 h-16 rounded-full mx-auto mb-2" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><div class="font-bold text-sm">Sekretaris 2</div></div><div class="bg-white rounded-xl p-4 border border-outline-variant shadow-sm text-center bento-item cursor-pointer" @click="$dispatch('open-member-modal', { name: 'Bendahara 1', role: 'Dewan Pengurus Harian / Bendahara 1', img: 'https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo', description: 'Mengelola keuangan utama tim KKN Wadeng 2026, menyusun rencana anggaran biaya (RAB) kelompok, dan memantau realisasi pengeluaran kas harian.' })"><img class="w-16 h-16 rounded-full mx-auto mb-2" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><div class="font-bold text-sm">Bendahara 1</div></div><div class="bg-white rounded-xl p-4 border border-outline-variant shadow-sm text-center bento-item cursor-pointer" @click="$dispatch('open-member-modal', { name: 'Bendahara 2', role: 'Dewan Pengurus Harian / Bendahara 2', img: 'https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo', description: 'Membantu pembukuan transaksi harian, mengumpulkan nota pembelanjaan dari seluruh divisi, dan merekap kuitansi pengeluaran demi transparansi keuangan.' })"><img class="w-16 h-16 rounded-full mx-auto mb-2" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><div class="font-bold text-sm">Bendahara 2</div></div></div></div><!-- Divisions Grid --><div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Divisi Acara --><div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant"><h4 class="font-bold text-primary mb-4 flex items-center gap-2"><span class="material-symbols-outlined">event_note</span> Divisi Acara</h4><div class="grid grid-cols-3 gap-3"><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/></div></div><!-- Divisi Humas --><div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant"><h4 class="font-bold text-primary mb-4 flex items-center gap-2"><span class="material-symbols-outlined">campaign</span> Divisi Humas</h4><div class="grid grid-cols-3 gap-3"><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/></div></div><!-- Divisi Perkap --><div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant"><h4 class="font-bold text-primary mb-4 flex items-center gap-2"><span class="material-symbols-outlined">build</span> Divisi Perkap</h4><div class="grid grid-cols-3 gap-3"><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/></div></div><!-- Divisi Konsumsi --><div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant"><h4 class="font-bold text-primary mb-4 flex items-center gap-2"><span class="material-symbols-outlined">restaurant</span> Divisi Konsumsi</h4><div class="grid grid-cols-2 gap-3"><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/></div></div><!-- Divisi PDD --><div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant"><h4 class="font-bold text-primary mb-4 flex items-center gap-2"><span class="material-symbols-outlined">photo_camera</span> Divisi PDD</h4><div class="grid grid-cols-3 gap-3"><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/></div></div><!-- Divisi Keamanan & Kesehatan --><div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant"><h4 class="font-bold text-primary mb-4 flex items-center gap-2"><span class="material-symbols-outlined">health_and_safety</span> Keamanan &amp; Kesehatan</h4><div class="grid grid-cols-2 gap-3"><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/><img class="w-full aspect-square rounded-lg" src="https://lh3.googleusercontent.com/aida/AP1WRLumKLWETL-SpOnqkHRdkEABlV_cSS_O7Tz4eBTNxvxFM3OpZN41aFcj27P3NX7OskaHAP6-iKMldn0D8Pkc5zvMmkcNP80euR8d59qHz_MeghKhbQw-HlTX1GMaeSd9uWqkibFtNuFM2NqOI71Lvoe91HxQGqLQa9TQDoUZ3VkssaViPG43K6Yzk--qwRFUYWofRPms9dkxVNuyeoehAni1ijIFd5KP6O6cf4XYnm1an8XZZFrvKu26fuo"/></div></div></div></div></section>
+<!-- CTA / Contact Section -->
+<section class="py-xl bg-primary text-on-primary" id="contact">
+<div class="px-md max-w-container-max mx-auto text-center">
+<h2 class="font-headline-lg text-headline-lg mb-6">Siap Berkolaborasi?</h2>
+<p class="font-body-lg text-body-lg mb-10 opacity-90 max-w-2xl mx-auto">
+                Kami terbuka untuk diskusi, saran, dan kemitraan demi kesuksesan program kerja di Desa Wadeng.
+            </p>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="bg-white text-primary px-8 py-4 rounded-xl font-bold flex items-center gap-2 hover:bg-secondary-container transition-all" href="#">
+<span class="material-symbols-outlined">mail</span> Email Kami
+                </a>
+<a class="bg-transparent border-2 border-white/40 px-8 py-4 rounded-xl font-bold flex items-center gap-2 hover:bg-white/10 transition-all" href="#">
+<span class="material-symbols-outlined">chat</span> WhatsApp Admin
+                </a>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-high dark:bg-inverse-surface w-full py-xl border-t border-outline-variant">
+<div class="flex flex-col md:flex-row justify-between items-start px-md max-w-container-max mx-auto gap-gutter">
+<div class="max-w-sm">
+<div class="mb-6">
+<img alt="Logo KKN Wadeng" class="h-16 w-auto object-contain p-2 bg-white rounded-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtjlj4fIDLFpE-zytN_V8Cgj4jYYuGpQVzeRop-M9Ove-jwAw8A0w-l72GGIS8RYstBavxEtyVv2zEaxswzk49mU9M7OxpTxljNsauxR2fHzJAiPBG_BLZSpx56ESFE3lOJ0UBkfMs7SbRCoeiDjyGCEyX9InKZE3nm__Qo2HPxYuUkuCglDM5dp_mZOE3vn0202FnzcFp1YfaDVXXvIhTN7OEbJos_crrMC0nEygPdRnC_v2mi9R5sWcs_FB0VcR4-mD_xZd2dIg"/>
+</div>
+<p class="text-on-surface-variant text-body-md">
+                Program Pengabdian Masyarakat oleh mahasiswa Universitas 17 Agustus 1945 Surabaya untuk mewujudkan desa mandiri berkelanjutan.
+            </p>
+</div>
+<div class="flex flex-col gap-4">
+<div class="font-bold text-on-surface uppercase tracking-widest text-[12px]">Media Sosial</div>
+<div class="flex gap-4">
+<a class="bg-white p-3 rounded-xl border border-outline-variant hover:text-primary transition-colors flex items-center gap-2" href="#">
+<img alt="Instagram" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1SRXFCbcbYqnxekH4ZNVewefeymJO8lMqHdGU-ohjBHwY9uBdNyFPnK13sFV5jbRL62O_6DjEsSgTIMStsk25riM08XyGxuw-e43iW2SzfmUANNz03mK041SiajxDKGNr1q5DKjDnkW5lE-lcI66WRAyqZjrHpJj-eG0F0wiKp88kFNe0bEkStgXKpyGlK1wkOExW7JQ-0s1w9I278o6vl1OpKVgg5ISAdJerRyFFbAVQsI4NLqSJjQXtp33RUeHLFr2n63p39Q8"/>
+<span class="font-bold">Instagram</span>
+</a>
+<a class="bg-white p-3 rounded-xl border border-outline-variant hover:text-primary transition-colors flex items-center gap-2" href="#">
+<img alt="TikTok" class="w-5 h-5" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCT0QEGX5U3zDZfzZSC5dlOh4yiRiuelGmGBIV_2WeqWHDbbcbsDD5K6qeY1MBTafHEJTAZ6lJkEDpStVv5uU4hsJimW7oKpxfjjPWXEN_t52l_C4FXViWT7E5oKmJjeDampLI_u5ODP1vq1a4PoqFYoAqojK24dXJ96GtNZnHSUS90Q34gk9SpsmQH3hwERIjl3dmajcd91mKdfAL1WcwY2v1aj5dfwNr1kKUJp6bKGnlIngnn0fAgveMGMwbFkFSz4VB7brm2n00"/>
+<span class="font-bold">TikTok</span>
+</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-md mt-16 pt-8 border-t border-outline-variant/30 text-center">
+<p class="text-on-surface-variant font-body-md">© 2026 KKN Wadeng Untag Surabaya. All Rights Reserved.</p>
+</div>
+</footer>
+
+<!-- Alpine.js Modal Overlay -->
+<div 
+    x-show="showModal" 
+    class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+    x-transition:enter="transition ease-out duration-300"
+    x-transition:enter-start="opacity-0"
+    x-transition:enter-end="opacity-100"
+    x-transition:leave="transition ease-in duration-200"
+    x-transition:leave-start="opacity-100"
+    x-transition:leave-end="opacity-0"
+    x-cloak
+>
+    <!-- Modal Container -->
+    <div 
+        @click.outside="showModal = false"
+        x-show="showModal"
+        x-transition:enter="transition ease-out duration-300 transform"
+        x-transition:enter-start="opacity-0 scale-95 translate-y-4"
+        x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+        x-transition:leave="transition ease-in duration-200 transform"
+        x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+        x-transition:leave-end="opacity-0 scale-95 translate-y-4"
+        class="relative w-full max-w-lg bg-white rounded-2xl p-6 shadow-2xl overflow-y-auto max-h-[90vh]"
+    >
+        <!-- Close Button (Top Right) -->
+        <button @click="showModal = false" class="absolute top-4 right-4 text-on-surface-variant hover:text-primary transition-colors focus:outline-none">
+            <span class="material-symbols-outlined text-[24px]">close</span>
+        </button>
+
+        <!-- Modal Content based on modalType -->
+        <div class="mt-4">
+            <!-- Proker Modal -->
+            <template x-if="modalType === 'proker'">
+                <div>
+                    <span class="inline-block bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-label-md text-label-md mb-4 uppercase tracking-wider" x-text="activeItem.status"></span>
+                    <h3 class="font-headline-lg text-primary mb-4" x-text="activeItem.title"></h3>
+                    <p class="text-on-surface-variant mb-6 whitespace-pre-line text-body-md" x-text="activeItem.description"></p>
+                </div>
+            </template>
+
+            <!-- Anggota Modal -->
+            <template x-if="modalType === 'anggota'">
+                <div class="text-center">
+                    <img :src="activeItem.img" :alt="activeItem.name" class="w-32 h-32 rounded-full mx-auto mb-4 border-4 border-primary/10 object-cover grayscale mix-blend-multiply" />
+                    <h3 class="font-headline-lg text-on-surface mb-1" x-text="activeItem.name"></h3>
+                    <div class="text-primary font-bold mb-4" x-text="activeItem.role"></div>
+                    <p class="text-on-surface-variant text-body-md text-left bg-surface-container-low p-4 rounded-xl whitespace-pre-line" x-text="activeItem.description"></p>
+                </div>
+            </template>
+        </div>
+
+        <!-- Tutup Button (Bottom) -->
+        <div class="mt-6 flex justify-end">
+            <button @click="showModal = false" class="bg-primary text-on-primary px-6 py-2 rounded-lg hover:opacity-90 transition-all font-bold">
+                Tutup
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Simple Interactivity -->
+<script>
+    window.addEventListener('scroll', () => {
+        const header = document.querySelector('header');
+        if (window.scrollY > 50) {
+            header.classList.add('py-2', 'bg-surface/95', 'shadow-md');
+            header.classList.remove('h-20');
+        } else {
+            header.classList.remove('py-2', 'bg-surface/95', 'shadow-md');
+            header.classList.add('h-20');
+        }
+    });
+
+    // Dynamic click handlers for Division members
+    document.addEventListener('DOMContentLoaded', () => {
+        const divisions = {
+            'Divisi Acara': [
+                'Mendesain konsep dan susunan acara untuk setiap kegiatan penyuluhan serta sosialisasi proker KKN Wadeng.',
+                'Mengatur jalannya agenda workshop dan berkoordinasi dengan pemateri pertanian maupun persampahan.',
+                'Menyiapkan materi sosialisasi dan modul edukasi untuk masyarakat desa Wadeng.',
+                'Memandu jalannya acara (Master of Ceremony / MC) pada kegiatan penyuluhan kompos.',
+                'Mengatur tata panggung dan durasi waktu pada setiap sesi kegiatan penyuluhan.',
+                'Mempersiapkan sarana prasarana penunjang kenyamanan warga saat acara berlangsung.'
+            ],
+            'Divisi Humas': [
+                'Menjalin kemitraan dengan pemuda karang taruna dan tokoh masyarakat Desa Wadeng.',
+                'Mengomunikasikan kebutuhan program kerja kepada perangkat desa dan instansi setempat.',
+                'Menyebarkan undangan kegiatan penyuluhan kepada seluruh kepala keluarga di Desa Wadeng.',
+                'Mengatur alur perizinan penggunaan fasilitas desa untuk program KKN.',
+                'Menghubungi media lokal dan pers kampus untuk peliputan kegiatan pengabdian.',
+                'Mengelola hubungan internal antar anggota kelompok KKN demi menjaga keharmonisan.'
+            ],
+            'Divisi Perkap': [
+                'Menyediakan dan memobilisasi alat peraga sensor kelembapan tanah untuk proker pertanian.',
+                'Menyiapkan logistik instalasi wadah pemilahan sampah di berbagai titik RT.',
+                'Mengurus penyewaan sound system dan proyektor untuk kegiatan penyuluhan.',
+                'Mengatur kelistrikan dan pencahayaan panggung acara sosialisasi.',
+                'Melakukan inventarisasi barang inventaris milik kampus dan desa yang dipinjam.',
+                'Mengurus transportasi angkut bahan kompos dari kebun ke lokasi penyuluhan.'
+            ],
+            'Divisi Konsumsi': [
+                'Merencanakan anggaran belanja bahan makanan harian seluruh tim KKN.',
+                'Menyiapkan konsumsi/snack box untuk para warga yang menghadiri penyuluhan.',
+                'Mengatur distribusi makanan berat dan suplemen vitamin bagi panitia di posko.',
+                'Menyajikan hidangan jamuan bagi perangkat desa saat kunjungan DPL.'
+            ],
+            'Divisi PDD': [
+                'Mendokumentasikan seluruh rangkaian kegiatan KKN Wadeng dalam bentuk foto dan video.',
+                'Mendesain banner panggung acara dan poster infografis Bank Sampah.',
+                'Mengedit video rekapitulasi mingguan untuk diunggah di Instagram KKN.',
+                'Membuat dekorasi panggung yang interaktif dan ramah lingkungan.',
+                'Mengelola siaran langsung streaming di media sosial saat penyuluhan akbar.'
+            ],
+            'Keamanan & Kesehatan': [
+                'Menyiapkan kotak P3K dan obat-obatan darurat selama kegiatan lapangan.',
+                'Mengatur alur parkir dan ketertiban penonton saat penyuluhan akbar.',
+                'Melakukan patroli keamanan posko KKN saat malam hari.',
+                'Memberikan penanganan medis pertama jika ada anggota tim atau warga yang kelelahan.'
+            ]
+        };
+
+        const headings = document.querySelectorAll('#team h4');
+        headings.forEach(h => {
+            const titleText = h.textContent.trim().replace(/^\S+\s+/, '');
+            let key = Object.keys(divisions).find(k => k.toLowerCase().includes(titleText.toLowerCase()));
+            if (!key) return;
+
+            const imgs = h.nextElementSibling.querySelectorAll('img');
+            imgs.forEach((img, i) => {
+                img.classList.add('cursor-pointer', 'hover:scale-105', 'transition-transform');
+                const desc = divisions[key][i] || 'Anggota aktif pendukung kesuksesan seluruh rangkaian program kerja KKN Wadeng 2026.';
+                const name = `Anggota ${titleText} ${i + 1}`;
+                const role = titleText;
+                const src = img.src;
+
+                img.addEventListener('click', () => {
+                    window.dispatchEvent(new CustomEvent('open-member-modal', {
+                        detail: { name, role, description: desc, img: src }
+                    }));
+                });
+            });
+        });
+    });
+</script>
+</body></html>
